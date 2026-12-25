@@ -1,314 +1,471 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Portfolio</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
-  <link href="styles.css" rel="stylesheet">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f5f3ee" />
+  <title>Destiny Ukachukwu — Frontend Developer &amp; IT Support Specialist</title>
+  <meta
+    name="description"
+    content="Frontend interfaces, WordPress builds, and hands-on IT support for businesses and engineering teams."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #f5f3ee;
+      --surface: #ece8df;
+      --text: #171715;
+      --text-muted: #4b4a45;
+      --line: #d4cfc3;
+      --accent: #1d4ed8;
+      --accent-text: #ffffff;
+      --danger: #991b1b;
+
+      --font-display: "Fraunces", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+      --space-1: 0.25rem;
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-6: 1.5rem;
+      --space-8: 2rem;
+      --space-12: 3rem;
+      --space-16: 4rem;
+      --space-24: 6rem;
+
+      --radius: 6px;
+      --container: 1120px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    ::selection {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 1.0625rem;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--text);
+      color: var(--bg);
+      padding: var(--space-3) var(--space-4);
+      z-index: 100;
+    }
+    .skip-link:focus {
+      left: var(--space-4);
+      top: var(--space-4);
+    }
+
+    .wrap {
+      width: min(var(--container), calc(100% - 2rem));
+      margin-inline: auto;
+    }
+
+    header {
+      border-bottom: 1px solid var(--line);
+      padding-block: var(--space-4);
+    }
+
+    .nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+    }
+
+    .brand {
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-6);
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+    nav a:hover,
+    nav a[aria-current="page"] {
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    main section {
+      padding-block: var(--space-16);
+      border-bottom: 1px solid var(--line);
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      margin: 0;
+      text-wrap: balance;
+    }
+
+    h1 {
+      font-size: clamp(2.25rem, 5vw, 3.6rem);
+      line-height: 1.06;
+      max-width: 18ch;
+    }
+
+    h2 {
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
+      line-height: 1.15;
+      margin-bottom: var(--space-6);
+    }
+
+    p {
+      margin: 0;
+      max-width: 65ch;
+      text-wrap: pretty;
+    }
+
+    .lead {
+      margin-top: var(--space-6);
+      color: var(--text-muted);
+      font-size: 1.125rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+      margin-top: var(--space-8);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.75rem 1.25rem;
+      border-radius: var(--radius);
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--text);
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--space-6);
+    }
+
+    .panel {
+      background: var(--surface);
+      padding: var(--space-6);
+      border-radius: var(--radius);
+    }
+
+    .panel h3 {
+      font-size: 1.35rem;
+      margin-bottom: var(--space-2);
+    }
+
+    .case-list {
+      display: grid;
+      gap: var(--space-8);
+    }
+
+    .case-item {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-6);
+      align-items: start;
+      padding-bottom: var(--space-8);
+      border-bottom: 1px solid var(--line);
+    }
+    .case-item:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .meta {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-top: var(--space-2);
+    }
+
+    .dl-list {
+      display: grid;
+      gap: var(--space-3);
+      margin-top: var(--space-4);
+    }
+    .dl-list div {
+      display: grid;
+      grid-template-columns: 7.5rem 1fr;
+      gap: var(--space-3);
+    }
+    .dl-list dt {
+      font-weight: 600;
+    }
+    .dl-list dd {
+      margin: 0;
+      color: var(--text-muted);
+    }
+
+    .exp-row {
+      padding-block: var(--space-6);
+      border-top: 1px solid var(--line);
+    }
+    .exp-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-2);
+    }
+    .exp-row ul {
+      margin: var(--space-3) 0 0;
+      padding-left: 1.25rem;
+      color: var(--text-muted);
+    }
+
+    form {
+      display: grid;
+      gap: var(--space-4);
+      max-width: 36rem;
+    }
+    label {
+      display: grid;
+      gap: var(--space-2);
+      font-weight: 500;
+    }
+    input, select, textarea {
+      font: inherit;
+      padding: 0.7rem 0.85rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    footer {
+      padding-block: var(--space-12);
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 760px) {
+      .case-item {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
 </head>
 <body>
+  <a class="skip-link" href="#work">Skip to work</a>
 
-  <!-- NAV -->
-
-  <nav>
-    <a href="#hero" class="nav-logo">Destiny</a>
-    <ul class="nav-links">
-      <li><a href="#about" aria-label="About"><i class="fa-solid fa-user"></i></a></li>
-      <li><a href="#skills" aria-label="Skills"><i class="fa-solid fa-briefcase"></i></a></li>
-      <li><a href="#gallery" aria-label="Gallery"><i class="fa-solid fa-images"></i></a></li>
-      <li><a href="#projects" aria-label="Projects"><i class="fa-solid fa-folder-open"></i></a></li>
-      <li><a href="#contact" aria-label="Contact"><i class="fa-solid fa-phone"></i></a></li>
-    </ul>
-  </nav>
-
-  <!-- HERO -->
-
-  <section id="hero" class="fade-up">
-    <div class="hero-content">
-      <p class="hero-eyebrow">Hey, welcome to my portfolio, I'm</p>
-      <h1 class="hero-name">Destiny</h1>
-      <p class="hero-title">Technical Support Specialist · Frontend Developer · Creator</p>
-      <a href="#projects" class="hero-cta">View My Work</a>
+  <header>
+    <div class="wrap nav-row">
+      <a class="brand" href="#">Destiny Ukachukwu</a>
+      <nav aria-label="Primary">
+        <a href="#work" aria-current="page">Case studies</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Work together</a>
+      </nav>
     </div>
+  </header>
 
-    <img src="images/me.png" alt="Ukachukwu Destiny" class="hero-img">
-
-    <div class="hero-bg-circle"></div>
-  </section>
-
-  <hr class="divider"/>
-
-  <!-- ABOUT -->
-
-  <section id="about" class="fade-up">
-    <p class="section-label">Who I Am</p>
-    <h2 class="section-title">About Me</h2>
-
-<p class="about-intro fade-up">
-  Hi! I'm a Computer Engineering student with experience in frontend development, technical support, computer maintenance, and community leadership. Skilled in troubleshooting hardware and software issues, developing userfocused solutions, and collaborating with teams to improve digital platforms. Strong problem-solving, communication, and teamwork skills with a passion for technology and innovation.
-</p>
-
-<!-- Education -->
-<div class="about-block fade-up">
-  <h3 class="about-block-title">Academic Foundation</h3>
-  <div class="timeline">
-    <div class="timeline-card">
-      <div class="timeline-card-header">
-        <h4>Higher National Diplomain Computer Engineering</h4>
-        <span class="timeline-badge">2025 – Present</span>
-      </div>
-      <p class="timeline-sub">Dr. Ogbonnaya Onu Polytechnic · Abia State, Nigeria</p>
-      <p class="timeline-desc">Focused on electronic design and prototyping, computer programming, and human-computer interaction.</p>
-    </div>
-    <div class="timeline-card">
-      <div class="timeline-card-header">
-        <h4>National Diploma in Computer Engineering</h4>
-        <span class="timeline-badge">2022 – 2025</span>
-      </div>
-      <p class="timeline-sub">Uma Ukpai Polytechnic · Abia State, Nigeria</p>
-      <p class="timeline-desc">Specialized in operating systems and hardware architecture. Participated in computer system troubleshooting and preventive maintenance.</p>
-    </div>
-  </div>
-</div>
-
-<!-- Certifications -->
-<div class="about-block fade-up">
-  <h3 class="about-block-title">Certifications</h3>
-  <div class="cert-grid">
-    <div class="cert-pill">HTML Essentials
-      <p class="timeline-desc">Cisco Networking Academy</p></div>
-    <div class="cert-pill">IT Customer Support Basics
-    <p class="timeline-desc">Cisco Networking Academy</p></div>
-    <div class="cert-pill">Introduction to Cybersecurity Awareness
-      <p class="timeline-desc">HP Life</p></div>
-    <div class="cert-pill">Project Management
-      <p class="timeline-desc">TopHill University of Ministerial Arts and Management Studies</p></div>
-    <div class="cert-pill">Enterpreneurship Training
-      <p class="timeline-desc">Prince George Agroservices</p></div>
-  </div>
-</div>
-
-<!-- Work Experience -->
-<div class="about-block fade-up">
-  <h3 class="about-block-title">Professional Work Experience</h3>
-  <div class="timeline">
-    <div class="timeline-card">
-      <div class="timeline-card-header">
-        <h4>Junior Frontend Developer</h4>
-        <span class="timeline-badge">2026 – Present</span>
-      </div>
-      <p class="timeline-sub">FantasyNG · Remote</p>
-      <p class="timeline-desc">
-        <ul class="timeline-desc">
-            <li>Collaborated with the development team to design and implement user interface features for the platform.</li>
-            <li>Developed and refined frontend components to improve usability and user engagement.</li>
-            <li>Participated in feature planning, testing, and deployment processes.</li>
-            <li>Identified and resolved UI-related issues to enhance platform performance and user experience.</li>
-            <li>Worked closely with stakeholders and community members to translate user feedback into actionable product improvements.</li>
-            <li>Assisted in quality assurance testing and bug reporting for new feature releases.</li>
-        </ul></p>
-    </div>
-    <div class="timeline-card">
-      <div class="timeline-card-header">
-        <h4>IT Support Intern</h4>
-        <span class="timeline-badge">Sep 2024 - Sep 2025</span>
-      </div>
-      <p class="timeline-sub">Prime Prestige Computers · Internship</p>
-      <p class="timeline-desc">
-        <ul class="timeline-desc">
-            <li>Diagnosed hardware and software issues on laptops and desktop computers, performing repairs to restore optimal system functionality.</li>
-            <li>Conducted motherboard assessments, screen replacements, component upgrades, and other technical repair procedures.</li>
-            <li>Performed preventive maintenance, system cleaning, and software optimization to improve device performance and longevity.</li>
-            <li>Applied structured diagnostic and quality-control procedures to ensure accurate fault identification and reliable repairs.</li>
-            <li>Provided technical support and customer assistance, helping clients understand repair recommendations and maintenance requirements.</li>
-            <li>Assisted in the installation, configuration, and troubleshooting of operating systems and application software.</li>
-        </ul></p>
-    </div>
-    <div class="timeline-card">
-      <div class="timeline-card-header">
-        <h4>Founder & IT Support Specialist</h4>
-        <span class="timeline-badge">Nov 2024 – Present</span>
-      </div>
-      <p class="timeline-sub">DrexHub · Remote</p>
-      <p class="timeline-desc">
-        <ul class="timeline-desc">
-          <li>Founded and managed a technology services business specializing in computer repair, maintenance, and software support.</li>
-          <li>Diagnosed and resolved hardware and software issues for desktop and laptop systems.</li>
-          <li>Installed, configured, and optimized operating systems and application software.</li>
-          <li>Provided technical consultation and support to clients, ensuring reliable and efficient solutions.</li>
-          <li>Performed preventive maintenance and system upgrades to improve device performance and longevity.</li>
-          <li>Managed customer relationships, service delivery, and day-to-day business operations.</li>
-        </ul></p>
-    </div>
-  </div>
-</div>
-
-  </section>
-
-  <hr class="divider"/>
-
-  <!-- SKILLS -->
-
-  <section id="skills" class="fade-up">
-    <p class="section-label">What I Do</p>
-    <h2 class="section-title">Skills</h2>
-    <div class="skills-grid">
-      <div class="skill-card">
-        <div class="skill-card-icon"><i class="fa-solid fa-computer"></i></div>
-        <h3>Frontend Development</h3>
-        <div class="skill-tags">
-          <span class="skill-tag">HTML</span>
-          <span class="skill-tag">CSS</span>
-          <span class="skill-tag">Javascript</span>
-          <span class="skill-tag">Wordpress</span>
+  <main>
+    <section>
+      <div class="wrap">
+        <h1>Interfaces that ship, systems that stay up.</h1>
+        <p class="lead">
+          I build frontend web experiences and handle hands-on IT support, hardware diagnostics,
+          and community operations in Aba, Nigeria and remotely.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#contact">Request a build or audit</a>
+          <a class="btn btn-secondary" href="#experience">Review experience &amp; CV fit</a>
         </div>
       </div>
-      <div class="skill-card">
-        <div class="skill-card-icon"><i class="fa-solid fa-paintbrush"></i></div>
-        <h3>Graphics Design</h3>
-        <div class="skill-tags">
-          <span class="skill-tag">Adobe Photoshop</span>
-          <span class="skill-tag">Adobe Illustrator</span>
-          <span class="skill-tag">Canva</span>
-          <span class="skill-tag">Coreldraw Graphics Suite</span>
+    </section>
+
+    <section aria-label="Audience tracks">
+      <div class="wrap split-grid">
+        <div class="panel">
+          <h3>For business owners</h3>
+          <p>
+            Launch responsive storefronts, fix broken UI flows, and keep day-to-day devices,
+            accounts, and customer support moving without downtime.
+          </p>
+        </div>
+        <div class="panel">
+          <h3>For hiring teams</h3>
+          <p>
+            Computer Engineering background paired with production frontend work at FantasyNG,
+            IT support at Prime Prestige Computers, and CRM/moderation operations.
+          </p>
         </div>
       </div>
-      <div class="skill-card">
-        <div class="skill-card-icon"><i class="fa-solid fa-tools"></i></div>
-        <h3>Computer Hardware</h3>
-        <div class="skill-tags">
-          <span class="skill-tag">TeamViewer</span>
-          <span class="skill-tag">VS Code</span>
-          <span class="skill-tag">Notion</span>
-          <span class="skill-tag">Slack</span>
+    </section>
+
+    <section id="work">
+      <div class="wrap">
+        <h2>Selected work</h2>
+        <div class="case-list">
+          <article class="case-item">
+            <div>
+              <h3>FantasyNG — Frontend &amp; Moderation Operations</h3>
+              <p class="meta">Remote · 2026 – Present</p>
+              <dl class="dl-list">
+                <div><dt>Problem</dt><dd>User friction in UI flows and policy/dispute escalations slowing community trust.</dd></div>
+                <div><dt>Action</dt><dd>Implemented UI features, ran QA bug reporting, and led moderation/content review workflows.</dd></div>
+                <div><dt>Outcome</dt><dd>Tighter feedback-to-release loop and clearer enforcement consistency. [Add live link]</dd></div>
+              </dl>
+            </div>
+            <div class="panel">
+              <strong>Stack &amp; scope</strong>
+              <p class="meta">HTML5, UI QA, stakeholder feedback loops, policy &amp; dispute resolution.</p>
+            </div>
+          </article>
+
+          <article class="case-item">
+            <div>
+              <h3>DrexHub — Storefront &amp; Client Support</h3>
+              <p class="meta">Client &amp; founder build</p>
+              <dl class="dl-list">
+                <div><dt>Problem</dt><dd>Small businesses needed a credible web presence and dependable technical setup.</dd></div>
+                <div><dt>Action</dt><dd>Built portfolio/ecommerce pages and scoped hardware/software support consultations.</dd></div>
+                <div><dt>Outcome</dt><dd>Replace with verified conversion/inquiry notes from your deployment.</dd></div>
+              </dl>
+            </div>
+            <div class="panel">
+              <strong>Stack &amp; scope</strong>
+              <p class="meta">Web storefronts, client onboarding, troubleshooting handoffs.</p>
+            </div>
+          </article>
         </div>
       </div>
-      <div class="skill-card">
-        <div class="skill-card-icon"><i class="fa-solid fa-globe"></i></div>
-        <h3>Backend Basics</h3>
-        <div class="skill-tags">
-          <span class="skill-tag">Node.js</span>
-          <span class="skill-tag">REST APIs</span>
-          <span class="skill-tag">SQL</span>
-          <span class="skill-tag">Firebase</span>
-        </div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-<hr class="divider"/>
+    <section id="experience">
+      <div class="wrap">
+        <h2>Experience</h2>
 
-<!-- GALLERY -->
-
-<section id="gallery" class="fade-up">
-  <p class="section-label">Design Work</p>
-  <h2 class="section-title">Graphics</h2>
-  <div class="carousel">
-    <div class="carousel-track">
-      <img src="images/ella.jpg" alt="Design 1">
-      <img src="images/xmas sales.png" alt="Design 2">
-      <img src="images/Untitled-1.png" alt="Design 3">
-      <img src="images/THANKS.jpg" alt="Design 4">
-      <img src="images/work.jpg" alt="Design 5">
-      <img src="images/Car.jpg" alt="Design 6">
-      <img src="images/ella bd.jpg" alt="Design 7">
-      <img src="images/new year.jpg" alt="Design 8">
-      <img src="images/trial.jpg" alt="Design 9">
-
-      <!-- loop -->
-
-      <img src="images/ella.jpg" alt="Design 1">
-      <img src="images/xmas sales.png" alt="Design 2">
-      <img src="images/Untitled-1.png" alt="Design 3">
-      <img src="images/THANKS.jpg" alt="Design 4">
-      <img src="images/work.jpg" alt="Design 5">
-      <img src="images/Car.jpg" alt="Design 6">
-      <img src="images/ella bd.jpg" alt="Design 7">
-      <img src="images/new year.jpg" alt="Design 8">
-      <img src="images/trial.jpg" alt="Design 9">
-    </div>
-  </div>
-</section>
-
-  <hr class="divider"/>
-
-  <!-- PROJECTS -->
-
-  <section id="projects" class="fade-up">
-    <p class="section-label">My Work</p>
-    <h2 class="section-title">Projects</h2>
-    <div class="projects-grid">
-      <div class="project-card">
-        <div class="project-thumb">
-          <img src="images/drexhubportfolio.png" alt="Drexhub Business Portfolio" height="100%" width="100%">
-        </div>
-        <div class="project-body">
-          <h3>DrexHub Business Portfolio</h3>
-          <p>A modern business website showcasing DrexHub’s technology services, company profile, and digital solutions with a clean, responsive design.</p>
-          <div class="project-links">
-            <a href="https://drexhub.vercel.app" class="project-link" target="_blank">View Project</a>
+        <div class="exp-row">
+          <div class="exp-head">
+            <strong>Chief Moderator — FantasyNG (Remote)</strong>
+            <span>Jun 2026 – Present</span>
           </div>
+          <ul>
+            <li>Oversee community moderation, policy enforcement, disputes, and content review.</li>
+            <li>Partner with management to turn user reports into product and UX improvements.</li>
+          </ul>
         </div>
-      </div>
-      <div class="project-card">
-        <div class="project-thumb">
-          <img src="images/drexhubecommerce.png" alt="Drexhub Ecommerce Website" height="100%" width="100%">
-        </div>
-        <div class="project-body">
-          <h3>DrexHub Ecommerce Website</h3>
-          <p>A responsive e-commerce platform designed to showcase products, simplify browsing, and deliver a seamless online shopping experience.</p>
-          <div class="project-links">
-            <a href="https://drexhub.lovable.app" class="project-link" target="_blank">View Project</a>
+
+        <div class="exp-row">
+          <div class="exp-head">
+            <strong>Junior Frontend Developer — FantasyNG (Remote)</strong>
+            <span>2026 – Present</span>
           </div>
+          <ul>
+            <li>Build and refine frontend components, test releases, and document UI bugs.</li>
+          </ul>
         </div>
-      </div>
-      <div class="project-card">
-        <div class="project-thumb">
-          <img src="images/fantasyng.png" alt="FantasyNG Website" width="100%" height="100%">
-        </div>
-        <div class="project-body">
-          <h3>FantasyNG</h3>
-          <p>A social networking platform built to help users connect, share, discover communities, and build meaningful connections through an engaging digital experience.</p>
-          <div class="project-links">
-            <a href="https://fantasyng.netlify.app" class="project-link" target="_blank">View Project</a>
+
+        <div class="exp-row">
+          <div class="exp-head">
+            <strong>IT Support Intern — Prime Prestige Computers</strong>
+            <span>Sep 2024 – Sep 2025</span>
           </div>
+          <ul>
+            <li>Diagnosed laptop/desktop faults, performed motherboard and screen repairs, and configured OS builds.</li>
+            <li>Guided clients through preventive maintenance and clear repair estimates.</li>
+          </ul>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <hr class="divider"/>
-
-  <!-- CONTACT -->
-
-  <section id="contact" class="fade-up">
-    <p class="section-label">Get In Touch</p>
-    <h2 class="section-title">Contact</h2>
-    <p class="contact-sub">Have a project in mind or an opportunity to discuss? I'd love to hear from you. Let's build something exceptonal together.</p>
-    <div class="contact-links">
-      <a href="mailto:ukachukwudestiny07@gmail.com" class="contact-btn primary"><i class="fa-solid fa-envelope"></i> Email</a>
-      <a href="https://linkedin.com" class="contact-btn secondary" target="_blank"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
-      <a href="https://api.whatsapp.com/send/?phone=2348028017636" class="contact-btn secondary" target="_blank"><i class="fa-brands fa-whatsapp"></i> Whatsapp</a>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
+    <section id="contact">
+      <div class="wrap">
+        <h2>Start a conversation</h2>
+        <form action="mailto:destinyvin07@gmail.com" method="post" enctype="text/plain">
+          <label>
+            Your name
+            <input type="text" name="name" required />
+          </label>
+          <label>
+            Path
+            <select name="path">
+              <option value="Business build or IT support">Business build or IT support</option>
+              <option value="Full-time or contract role">Full-time or contract role</option>
+            </select>
+          </label>
+          <label>
+            Goal, timeline, or role link
+            <textarea name="details" rows="4" required></textarea>
+          </label>
+          <button class="btn btn-primary" type="submit">Send inquiry</button>
+        </form>
+      </div>
+    </section>
+  </main>
 
   <footer>
-    <p>© 2026 Ukachukwu Destiny · Built with HTML & CSS</p>
+    <div class="wrap nav-row">
+      <span>Destiny Obinna Ukachukwu · Aba, Nigeria</span>
+      <nav aria-label="Footer">
+        <a href="mailto:destinyvin07@gmail.com">Email</a>
+        <a href="https://linkedin.com/in/destinyukachukwu">LinkedIn</a>
+      </nav>
+    </div>
   </footer>
-
-  <!-- SCRIPTS -->
-
-<script defer>
-  const observer = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if (e.isIntersecting) e.target.classList.add('visible');
-  });
-}, {threshold: 0.1});
-document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
-</script>
 </body>
 </html>
