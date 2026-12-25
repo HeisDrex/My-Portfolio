@@ -367,7 +367,7 @@
               <dl class="dl-list">
                 <div><dt>Problem</dt><dd>User friction in UI flows and policy/dispute escalations slowing community trust.</dd></div>
                 <div><dt>Action</dt><dd>Implemented UI features, ran QA bug reporting, and led moderation/content review workflows.</dd></div>
-                <div><dt>Outcome</dt><dd>Tighter feedback-to-release loop and clearer enforcement consistency. [Add live link]</dd></div>
+                <div><dt>Outcome</dt><dd>Tighter feedback-to-release loop and clearer enforcement consistency. <a href="https://fantasyng.vercel.app"></a></dd></div>
               </dl>
             </div>
             <div class="panel">
@@ -383,7 +383,7 @@
               <dl class="dl-list">
                 <div><dt>Problem</dt><dd>Small businesses needed a credible web presence and dependable technical setup.</dd></div>
                 <div><dt>Action</dt><dd>Built portfolio/ecommerce pages and scoped hardware/software support consultations.</dd></div>
-                <div><dt>Outcome</dt><dd>Replace with verified conversion/inquiry notes from your deployment.</dd></div>
+                <div><dt>Outcome</dt><dd>Replace with verified conversion/inquiry notes from your deployment. <a href="https://drexhub.vercel.app"></a></dd></div>
               </dl>
             </div>
             <div class="panel">
@@ -433,13 +433,40 @@
       </div>
     </section>
 
+    <section id="credentials">
+      <div class="wrap">
+        <h2>Education &amp; certifications</h2>
+        <div class="split-grid">
+          <div class="panel">
+            <h3>Education</h3>
+            <dl class="dl-list">
+              <div><dt>HND</dt><dd>Computer Engineering, Ogbonnaya Onu Polytechnic (Nov 2025 – Present)</dd></div>
+              <div><dt>ND</dt><dd>Computer Engineering, Uma Ukpai Polytechnic (Sep 2022 – Sep 2025)</dd></div>
+            </dl>
+          </div>
+          <div class="panel">
+            <h3>Certifications</h3>
+            <dl class="dl-list">
+              <div><dt>CRM</dt><dd>Pinnacle College of Corporate Leadership &amp; Management Studies (Nov 2026)</dd></div>
+              <div><dt>Project Mgmt</dt><dd>TopHill University of Ministerial Arts &amp; Management Studies (Jun 2026)</dd></div>
+              <div><dt>HTML</dt><dd>HTML Essentials, Cisco Networking Academy (Jun 2026)</dd></div>
+              <div><dt>Security</dt><dd>Introduction to Cybersecurity Awareness, HP LIFE (May 2026)</dd></div>
+              <div><dt>IT Support</dt><dd>IT Customer Support Basics, Cisco Networking Academy (Feb 2026)</dd></div>
+              <div><dt>Enterprise</dt><dd>Entrepreneurship Training, Prince George Agroservices (Jun 2024)</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="contact">
       <div class="wrap">
         <h2>Start a conversation</h2>
-        <form action="mailto:destinyvin07@gmail.com" method="post" enctype="text/plain">
+        <form id="inquiry-form" novalidate>
           <label>
             Your name
-            <input type="text" name="name" required />
+            <input type="text" name="name" autocomplete="name" required />
+            <small class="field-error" data-error-for="name" role="alert"></small>
           </label>
           <label>
             Path
@@ -451,11 +478,62 @@
           <label>
             Goal, timeline, or role link
             <textarea name="details" rows="4" required></textarea>
+            <small class="field-error" data-error-for="details" role="alert"></small>
           </label>
-          <button class="btn btn-primary" type="submit">Send inquiry</button>
+          <button class="btn btn-primary" type="submit" data-submit>Send inquiry</button>
+          <p class="meta" id="form-status" aria-live="polite"></p>
         </form>
       </div>
     </section>
+    <script>
+      (function () {
+        const form = document.getElementById("inquiry-form");
+        if (!form) return;
+        const btn = form.querySelector("[data-submit]");
+        const status = document.getElementById("form-status");
+        const fields = ["name", "details"];
+
+        function validateField(fieldName) {
+          const input = form.elements[fieldName];
+          const err = form.querySelector(`[data-error-for="${fieldName}"]`);
+          if (!input || !err) return true;
+          const valid = input.value.trim().length > 0;
+          err.textContent = valid ? "" : "This field is required.";
+          input.setAttribute("aria-invalid", String(!valid));
+          return valid;
+        }
+
+        fields.forEach((name) => {
+          form.elements[name].addEventListener("blur", () => validateField(name));
+        });
+
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const ok = fields.map(validateField).every(Boolean);
+          if (!ok) {
+            status.textContent = "Fix the highlighted fields before sending.";
+            return;
+          }
+          const originalWidth = btn.offsetWidth;
+          btn.style.minWidth = `${originalWidth}px`;
+          btn.disabled = true;
+          btn.textContent = "Sending…";
+
+          const data = new FormData(form);
+          const subject = encodeURIComponent(`Portfolio inquiry — ${data.get("path")}`);
+          const body = encodeURIComponent(
+            `Name: ${data.get("name")}\nPath: ${data.get("path")}\n\n${data.get("details")}`
+          );
+          window.location.href = `mailto:destinyvin07@gmail.com?subject=${subject}&body=${body}`;
+
+          setTimeout(() => {
+            btn.disabled = false;
+            btn.textContent = "Send inquiry";
+            status.textContent = "Opened your email client with the draft. If it didn't open, email destinyvin07@gmail.com.";
+          }, 600);
+        });
+      })();
+    </script>
   </main>
 
   <footer>
